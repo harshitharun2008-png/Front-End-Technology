@@ -1,0 +1,304 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>AERON Product Page</title> 
+<style> 
+/* Basic settings */ 
+* { 
+box-sizing: border-box; 
+margin: 0; 
+padding: 0; 
+} 
+/* Light theme colors */ 
+.site { --bg: #f4f5ef; --text: #20231f; --card: #ffffff; --accent: #c9f36b; 
+background: var(--bg); 
+color: var(--text); 
+font-family: Arial, sans-serif; 
+line-height: 1.6; 
+min-height: 100vh; 
+transition: background 0.3s, color 0.3s; 
+} 
+/* Dark theme */ 
+#dark-mode:checked ~ .site { --bg: #1c201b; --text: #f4f5ef; --card: #2a3028; 
+} 
+/* Hide checkbox */ 
+#dark-mode { 
+position: absolute; 
+left: -9999px; 
+} 
+/* Header and navigation using Flexbox */ 
+header { 
+display: flex; 
+justify-content: space-between; 
+align-items: center; 
+flex-wrap: wrap; 
+gap: 15px; 
+padding: 20px 8%; 
+border-bottom: 1px solid #8885; 
+} 
+.logo { 
+color: var(--text); 
+font-size: 24px; 
+font-weight: bold; 
+text-decoration: none; 
+} 
+nav { 
+display: flex; 
+align-items: center; 
+flex-wrap: wrap; 
+gap: 16px; 
+} 
+nav a { 
+color: var(--text); 
+text-decoration: none; 
+} 
+nav a:hover { 
+color: #719b24; 
+} 
+/* Dark/light mode button */ 
+.theme-label, 
+.button { 
+display: inline-block; 
+background: var(--accent); 
+color: #20231f; 
+padding: 9px 14px; 
+border-radius: 6px; 
+text-decoration: none; 
+font-weight: bold; 
+cursor: pointer; 
+} 
+/* Main product section using Grid */ 
+.hero { 
+display: grid; 
+grid-template-columns: 1fr 1fr; 
+align-items: center; 
+gap: 30px; 
+padding: 60px 8%; 
+} 
+.hero h1 { 
+font-size: 42px; 
+line-height: 1.2; 
+margin: 12px 0; 
+} 
+.hero p { 
+margin-bottom: 15px; 
+} 
+/* Laptop illustration using CSS */ 
+.laptop { 
+max-width: 350px; 
+height: 210px; 
+margin: auto; 
+border: 10px solid #aeb4aa; 
+border-radius: 12px; 
+background: #30362e; 
+box-shadow: 0 10px 20px #0002; 
+} 
+.screen-text { 
+color: var(--accent); 
+text-align: center; 
+padding-top: 70px; 
+font-size: 22px; 
+font-weight: bold; 
+} 
+.laptop-base { 
+max-width: 400px; 
+height: 14px; 
+margin: 0 auto; 
+background: #b9beb5; 
+border-radius: 2px 2px 12px 12px; 
+} 
+/* Common section styling */ 
+.content-section { 
+padding: 40px 8%; 
+} 
+.section-title { 
+text-align: center; 
+margin-bottom: 25px; 
+} 
+/* Four feature cards using Grid */ 
+.features { 
+display: grid; 
+grid-template-columns: repeat(4, 1fr); 
+gap: 15px; 
+} 
+/* Three product cards using Grid */ 
+.products { 
+display: grid; 
+grid-template-columns: repeat(3, 1fr); 
+gap: 18px; 
+} 
+/* Card design */ 
+.card { 
+background: var(--card); 
+padding: 20px; 
+border: 1px solid #8883; 
+border-radius: 10px; 
+transition: transform 0.2s; 
+} 
+.card:hover { 
+transform: translateY(-4px); 
+} 
+.card h3 { 
+margin-bottom: 8px; 
+} 
+/* Product icons */ 
+.product-icon { 
+background: var(--accent); 
+color: #20231f; 
+padding: 20px; 
+margin-bottom: 12px; 
+border-radius: 8px; 
+text-align: center; 
+font-size: 28px; 
+} 
+/* Contact section */ 
+.contact { 
+padding: 45px 8%; 
+text-align: center; 
+} 
+.contact p { 
+margin: 10px 0; 
+} 
+/* Footer */ 
+footer { 
+padding: 20px; 
+text-align: center; 
+border-top: 1px solid #8885; 
+} 
+/* Tablet layout */ 
+@media (max-width: 800px) { 
+.hero { 
+grid-template-columns: 1fr; 
+text-align: center; 
+} 
+.features { 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.products { 
+grid-template-columns: repeat(2, 1fr); 
+} 
+} 
+/* Mobile layout */ 
+@media (max-width: 550px) { 
+header { 
+flex-direction: column; 
+} 
+nav { 
+justify-content: center; 
+} 
+.hero h1 { 
+font-size: 32px; 
+} 
+.features, 
+.products { 
+grid-template-columns: 1fr; 
+} 
+} 
+</style> 
+</head> 
+<body> 
+<!-- Checkbox changes the theme without JavaScript --> 
+<input type="checkbox" id="dark-mode"> 
+<div class="site"> 
+<!-- Header and navigation --> 
+<header> 
+<a href="#home" class="logo">AERON</a> 
+<nav> 
+<a href="#home">Home</a> 
+<a href="#products">Products</a> 
+<a href="#features">Features</a> 
+<a href="#contact">Contact</a> 
+<label for="dark-mode" class="theme-label"> 
+Dark / Light 
+</label> 
+</nav> 
+</header> 
+<main> 
+<!-- Main product section --> 
+<section class="hero" id="home"> 
+<div> 
+<p>TECHNOLOGY MADE SIMPLE</p> 
+<h1>Meet the AERON Laptop.</h1> 
+<p> 
+A stylish laptop for study, work and creativity. 
+</p> 
+<h2>₹64,999</h2> 
+<a href="#products" class="button"> 
+Explore Products 
+</a> 
+</div> 
+<!-- CSS laptop illustration --> 
+<div> 
+<div class="laptop"> 
+<div class="screen-text">AERON</div> 
+</div> 
+<div class="laptop-base"></div> 
+</div> 
+</section> 
+<!-- Four product features --> 
+<section class="content-section" id="features"> 
+<h2 class="section-title">Why Choose AERON?</h2> 
+<div class="features"> 
+<div class="card"> 
+<h3>Fast Performance</h3> 
+<p>Designed for everyday tasks.</p> 
+</div> 
+<div class="card"> 
+<h3>Clear Display</h3> 
+<p>Enjoy classes, videos and projects.</p> 
+</div> 
+<div class="card"> 
+<h3>Long Battery</h3> 
+<p>Work with fewer interruptions.</p> 
+</div> 
+<div class="card"> 
+<h3>Lightweight</h3> 
+<p>Easy to carry to college.</p> 
+</div> 
+</div> 
+</section> 
+<!-- Three related products --> 
+<section class="content-section" id="products"> 
+<h2 class="section-title">Explore More Products</h2> 
+<div class="products"> 
+<div class="card"> 
+<div class="product-icon">     
+<h3>AERON Buds</h3> 
+<p>Wireless earbuds</p> 
+</div> 
+<p><strong>₹3,999</strong></p> 
+</div> 
+<div class="card"> 
+<div class="product-icon">       
+<h3>AERON Watch</h3> 
+<p>Smart watch</p> 
+</div> 
+<p><strong>₹5,499</strong></p> 
+</div> 
+<div class="card"> 
+<div class="product-icon">   
+<h3>AERON Speaker</h3> 
+<p>Portable speaker</p> 
+</div> 
+<p><strong>₹2,499</strong></p> 
+</div> 
+</div> 
+</section> 
+<!-- Contact section --> 
+<section class="contact" id="contact"> 
+<h2>Ready to explore AERON?</h2> 
+<p>Find technology for your everyday life.</p> 
+<a href="mailto:hello@example.com" class="button"> 
+Contact Us 
+</a> 
+</section> 
+</main> 
+<!-- Footer --> 
+<footer> 
+<p>© 2026 AERON | Student Concept Project</p> 
+</footer> 
+</div> 
+</body> 
+</html>
